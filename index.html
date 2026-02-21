@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MILEI FUTBOLERO – Apertura 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@400;600;700;900&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --celeste: #74b9ff;
+    --celeste-deep: #0984e3;
+    --blue-dark: #0a1628;
+    --blue-mid: #0f2040;
+    --gold: #f9ca24;
+    --gold-dark: #e17055;
+    --green: #00b894;
+    --white: #f0f4ff;
+    --card-bg: #0d1f3c;
+    --card-border: rgba(116,185,255,0.2);
+    --free-color: #fd79a8;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--blue-dark);
+    color: var(--white);
+    font-family: 'Barlow', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO HEADER ── */
+  .hero {
+    position: relative;
+    text-align: center;
+    padding: 40px 20px 30px;
+    background: linear-gradient(160deg, #0a1628 0%, #0f2040 50%, #122a58 100%);
+    border-bottom: 3px solid var(--celeste-deep);
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(90deg, transparent, transparent 59px, rgba(116,185,255,0.04) 60px),
+      repeating-linear-gradient(0deg,  transparent, transparent 59px, rgba(116,185,255,0.04) 60px);
+  }
+
+  .hero-eyebrow {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 8px;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(56px, 10vw, 112px);
+    line-height: 0.9;
+    background: linear-gradient(135deg, #ffffff 0%, var(--celeste) 40%, var(--gold) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    position: relative;
+    text-shadow: none;
+    letter-spacing: 2px;
+  }
+
+  .hero h1 span {
+    display: block;
+    font-size: clamp(28px, 5vw, 54px);
+    background: linear-gradient(90deg, var(--gold) 0%, #fdcb6e 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 4px;
+    margin-top: 4px;
+  }
+
+  .hero-sub {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(240,244,255,0.7);
+    margin-top: 14px;
+    position: relative;
+  }
+
+  .hero-badges {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+    position: relative;
+  }
+
+  .badge {
+    background: rgba(116,185,255,0.12);
+    border: 1px solid rgba(116,185,255,0.3);
+    border-radius: 30px;
+    padding: 5px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--celeste);
+  }
+
+  .badge.gold { background: rgba(249,202,36,0.12); border-color: rgba(249,202,36,0.35); color: var(--gold); }
+
+  /* ── TABS NAV ── */
+  .nav-wrapper {
+    background: var(--blue-mid);
+    border-bottom: 2px solid rgba(116,185,255,0.15);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+  }
+
+  .tabs-scroll {
+    display: flex;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 12px;
+  }
+  .tabs-scroll::-webkit-scrollbar { display: none; }
+
+  .tab-btn {
+    flex-shrink: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 14px 16px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: rgba(240,244,255,0.45);
+    border-bottom: 3px solid transparent;
+    transition: color .2s, border-color .2s;
+    white-space: nowrap;
+  }
+
+  .tab-btn:hover { color: var(--celeste); }
+  .tab-btn.active {
+    color: var(--gold);
+    border-bottom-color: var(--gold);
+  }
+
+  /* ── CONTENT PANES ── */
+  .content {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  .pane { display: none; }
+  .pane.active { display: block; animation: fadeIn .3s ease; }
+
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ── FECHA HEADER ── */
+  .fecha-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+
+  .fecha-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 68px;
+    line-height: 1;
+    color: var(--celeste-deep);
+    opacity: 0.3;
+    min-width: 70px;
+    text-align: right;
+  }
+
+  .fecha-info h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: var(--white);
+  }
+
+  .fecha-info .libre-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(253,121,168,0.15);
+    border: 1px solid rgba(253,121,168,0.4);
+    border-radius: 20px;
+    padding: 3px 12px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--free-color);
+    margin-top: 6px;
+  }
+
+  .libre-badge .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--free-color);
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%,100% { opacity:1; transform:scale(1); }
+    50% { opacity:.4; transform:scale(1.4); }
+  }
+
+  /* ── MATCH CARDS ── */
+  .matches-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .match-card {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 8px;
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    transition: border-color .2s, transform .15s, box-shadow .2s;
+  }
+
+  .match-card:hover {
+    border-color: rgba(116,185,255,0.5);
+    transform: translateX(4px);
+    box-shadow: -4px 0 0 var(--celeste-deep), 0 4px 20px rgba(0,0,0,0.3);
+  }
+
+  .team-home {
+    text-align: right;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: var(--white);
+    line-height: 1.2;
+  }
+
+  .team-away {
+    text-align: left;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+    color: rgba(240,244,255,0.8);
+    line-height: 1.2;
+  }
+
+  .vs-pill {
+    background: rgba(116,185,255,0.1);
+    border: 1px solid rgba(116,185,255,0.25);
+    border-radius: 20px;
+    padding: 4px 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 14px;
+    color: var(--celeste);
+    white-space: nowrap;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 28px 0 18px;
+  }
+  .section-divider span {
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: rgba(240,244,255,0.3);
+    white-space: nowrap;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: rgba(116,185,255,0.1);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 20px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(240,244,255,0.2);
+    border-top: 1px solid rgba(116,185,255,0.1);
+  }
+
+  @media (max-width: 600px) {
+    .match-card { grid-template-columns: 1fr auto 1fr; padding: 10px 10px; }
+    .team-home, .team-away { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="hero-eyebrow">⚽ Informe Deportivo Oficial ⚽</p>
+  <h1>MILEI FUTBOLERO</h1>
+  <p class="hero-sub">Apertura 2026 — Liga Regional de Fútbol Río Cuarto</p>
+  <div class="hero-badges">
+    <span class="badge gold">Primera "A"</span>
+    <span class="badge">19 Equipos</span>
+    <span class="badge">19 Fechas</span>
+    <span class="badge gold">LRFRC</span>
+  </div>
+</header>
+
+<nav class="nav-wrapper">
+  <div class="tabs-scroll" id="tabNav"></div>
+</nav>
+
+<main class="content" id="tabContent"></main>
+
+<footer>MILEI FUTBOLERO © 2026 · Apertura LRFRC · Primera "A"</footer>
+
+<script>
+const fechas = [
+  {
+    nombre: "Primera Fecha",
+    libre: "TORO CLUB",
+    partidos: [
+      ["SAN MARTIN (V.M.)", "ATLETICO ADELIA MARIA"],
+      ["BANDA NORTE", "LAUTARO RONCEDO"],
+      ["ATENEO VECINOS", "SPORTIVO MUNICIPAL"],
+      ["ACCION JUVENIL", "INDEPENDIENTE DOLORES"],
+      ["LUTGARDIS RIVEROS", "U.N.R.C."],
+      ["ATENAS", "EVERTON CLUB MOLDES"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "BELGRANO (V.M.)"],
+      ["ATLETICO SAMPACHO", "RENATO CESARINI"],
+      ["ATLETICO SAN BASILIO", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Segunda Fecha",
+    libre: "BANDA NORTE",
+    partidos: [
+      ["BELGRANO (V.M.)", "ATLETICO SAMPACHO"],
+      ["EVERTON CLUB MOLDES", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["U.N.R.C.", "ATENAS"],
+      ["INDEPENDIENTE DOLORES", "LUTGARDIS RIVEROS"],
+      ["SPORTIVO MUNICIPAL", "ACCION JUVENIL"],
+      ["LAUTARO RONCEDO", "ATENEO VECINOS"],
+      ["ATLETICO ADELIA MARIA", "TORO CLUB"],
+      ["ATLETICO SAN BASILIO", "SAN MARTIN (V.M.)"],
+      ["BELGRANO (C.M.)", "RENATO CESARINI"],
+    ]
+  },
+  {
+    nombre: "Tercera Fecha",
+    libre: "ATENEO VECINOS",
+    partidos: [
+      ["TORO CLUB", "ATLETICO SAN BASILIO"],
+      ["BANDA NORTE", "ATLETICO ADELIA MARIA"],
+      ["ACCION JUVENIL", "LAUTARO RONCEDO"],
+      ["LUTGARDIS RIVEROS", "SPORTIVO MUNICIPAL"],
+      ["ATENAS", "INDEPENDIENTE DOLORES"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "U.N.R.C."],
+      ["ATLETICO SAMPACHO", "EVERTON CLUB MOLDES"],
+      ["RENATO CESARINI", "BELGRANO (V.M.)"],
+      ["SAN MARTIN (V.M.)", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Cuarta Fecha",
+    libre: "ACCION JUVENIL",
+    partidos: [
+      ["EVERTON CLUB MOLDES", "RENATO CESARINI"],
+      ["U.N.R.C.", "ATLETICO SAMPACHO"],
+      ["INDEPENDIENTE DOLORES", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["SPORTIVO MUNICIPAL", "ATENAS"],
+      ["LAUTARO RONCEDO", "LUTGARDIS RIVEROS"],
+      ["ATLETICO ADELIA MARIA", "ATENEO VECINOS"],
+      ["ATLETICO SAN BASILIO", "BANDA NORTE"],
+      ["SAN MARTIN (V.M.)", "TORO CLUB"],
+      ["BELGRANO (C.M.)", "BELGRANO (V.M.)"],
+    ]
+  },
+  {
+    nombre: "Quinta Fecha",
+    libre: "LUTGARDIS RIVEROS",
+    partidos: [
+      ["BANDA NORTE", "SAN MARTIN (V.M.)"],
+      ["ATENEO VECINOS", "ATLETICO SAN BASILIO"],
+      ["ACCION JUVENIL", "ATLETICO ADELIA MARIA"],
+      ["ATENAS", "LAUTARO RONCEDO"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "SPORTIVO MUNICIPAL"],
+      ["ATLETICO SAMPACHO", "INDEPENDIENTE DOLORES"],
+      ["RENATO CESARINI", "U.N.R.C."],
+      ["BELGRANO (V.M.)", "EVERTON CLUB MOLDES"],
+      ["TORO CLUB", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Sexta Fecha",
+    libre: "ATENAS",
+    partidos: [
+      ["U.N.R.C.", "BELGRANO (V.M.)"],
+      ["INDEPENDIENTE DOLORES", "RENATO CESARINI"],
+      ["SPORTIVO MUNICIPAL", "ATLETICO SAMPACHO"],
+      ["LAUTARO RONCEDO", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["ATLETICO ADELIA MARIA", "LUTGARDIS RIVEROS"],
+      ["ATLETICO SAN BASILIO", "ACCION JUVENIL"],
+      ["SAN MARTIN (V.M.)", "ATENEO VECINOS"],
+      ["TORO CLUB", "BANDA NORTE"],
+      ["BELGRANO (C.M.)", "EVERTON CLUB MOLDES"],
+    ]
+  },
+  {
+    nombre: "Séptima Fecha",
+    libre: "DEPORTIVO MUNICIPAL (A.M.)",
+    partidos: [
+      ["ATENEO VECINOS", "TORO CLUB"],
+      ["ACCION JUVENIL", "SAN MARTIN (V.M.)"],
+      ["LUTGARDIS RIVEROS", "ATLETICO SAN BASILIO"],
+      ["ATENAS", "ATLETICO ADELIA MARIA"],
+      ["ATLETICO SAMPACHO", "LAUTARO RONCEDO"],
+      ["RENATO CESARINI", "SPORTIVO MUNICIPAL"],
+      ["BELGRANO (V.M.)", "INDEPENDIENTE DOLORES"],
+      ["EVERTON CLUB MOLDES", "U.N.R.C."],
+      ["BANDA NORTE", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Octava Fecha",
+    libre: "ATLETICO SAMPACHO",
+    partidos: [
+      ["INDEPENDIENTE DOLORES", "EVERTON CLUB MOLDES"],
+      ["SPORTIVO MUNICIPAL", "BELGRANO (V.M.)"],
+      ["LAUTARO RONCEDO", "RENATO CESARINI"],
+      ["ATLETICO ADELIA MARIA", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["ATLETICO SAN BASILIO", "ATENAS"],
+      ["SAN MARTIN (V.M.)", "LUTGARDIS RIVEROS"],
+      ["TORO CLUB", "ACCION JUVENIL"],
+      ["BANDA NORTE", "ATENEO VECINOS"],
+      ["BELGRANO (C.M.)", "U.N.R.C."],
+    ]
+  },
+  {
+    nombre: "Novena Fecha",
+    libre: "RENATO CESARINI",
+    partidos: [
+      ["ACCION JUVENIL", "BANDA NORTE"],
+      ["LUTGARDIS RIVEROS", "TORO CLUB"],
+      ["ATENAS", "SAN MARTIN (V.M.)"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "ATLETICO SAN BASILIO"],
+      ["ATLETICO SAMPACHO", "ATLETICO ADELIA MARIA"],
+      ["BELGRANO (V.M.)", "LAUTARO RONCEDO"],
+      ["EVERTON CLUB MOLDES", "SPORTIVO MUNICIPAL"],
+      ["U.N.R.C.", "INDEPENDIENTE DOLORES"],
+      ["ATENEO VECINOS", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Décima Fecha",
+    libre: "BELGRANO (V.M.)",
+    partidos: [
+      ["SPORTIVO MUNICIPAL", "U.N.R.C."],
+      ["LAUTARO RONCEDO", "EVERTON CLUB MOLDES"],
+      ["ATLETICO ADELIA MARIA", "RENATO CESARINI"],
+      ["ATLETICO SAN BASILIO", "ATLETICO SAMPACHO"],
+      ["SAN MARTIN (V.M.)", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["TORO CLUB", "ATENAS"],
+      ["BANDA NORTE", "LUTGARDIS RIVEROS"],
+      ["ATENEO VECINOS", "ACCION JUVENIL"],
+      ["BELGRANO (C.M.)", "INDEPENDIENTE DOLORES"],
+    ]
+  },
+  {
+    nombre: "Undécima Fecha",
+    libre: "EVERTON CLUB MOLDES",
+    partidos: [
+      ["LUTGARDIS RIVEROS", "ATENEO VECINOS"],
+      ["ATENAS", "BANDA NORTE"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "TORO CLUB"],
+      ["ATLETICO SAMPACHO", "SAN MARTIN (V.M.)"],
+      ["RENATO CESARINI", "ATLETICO SAN BASILIO"],
+      ["BELGRANO (V.M.)", "ATLETICO ADELIA MARIA"],
+      ["U.N.R.C.", "LAUTARO RONCEDO"],
+      ["INDEPENDIENTE DOLORES", "SPORTIVO MUNICIPAL"],
+      ["ACCION JUVENIL", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Décima Segunda Fecha",
+    libre: "U.N.R.C.",
+    partidos: [
+      ["LAUTARO RONCEDO", "INDEPENDIENTE DOLORES"],
+      ["ATLETICO ADELIA MARIA", "EVERTON CLUB MOLDES"],
+      ["ATLETICO SAN BASILIO", "BELGRANO (V.M.)"],
+      ["SAN MARTIN (V.M.)", "RENATO CESARINI"],
+      ["TORO CLUB", "ATLETICO SAMPACHO"],
+      ["BANDA NORTE", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["ATENEO VECINOS", "ATENAS"],
+      ["ACCION JUVENIL", "LUTGARDIS RIVEROS"],
+      ["BELGRANO (C.M.)", "SPORTIVO MUNICIPAL"],
+    ]
+  },
+  {
+    nombre: "Décima Tercera Fecha",
+    libre: "INDEPENDIENTE DOLORES",
+    partidos: [
+      ["ATENAS", "ACCION JUVENIL"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "ATENEO VECINOS"],
+      ["ATLETICO SAMPACHO", "BANDA NORTE"],
+      ["RENATO CESARINI", "TORO CLUB"],
+      ["BELGRANO (V.M.)", "SAN MARTIN (V.M.)"],
+      ["EVERTON CLUB MOLDES", "ATLETICO SAN BASILIO"],
+      ["U.N.R.C.", "ATLETICO ADELIA MARIA"],
+      ["SPORTIVO MUNICIPAL", "LAUTARO RONCEDO"],
+      ["LUTGARDIS RIVEROS", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Décima Cuarta Fecha",
+    libre: "SPORTIVO MUNICIPAL",
+    partidos: [
+      ["ATLETICO ADELIA MARIA", "INDEPENDIENTE DOLORES"],
+      ["ATLETICO SAN BASILIO", "U.N.R.C."],
+      ["SAN MARTIN (V.M.)", "EVERTON CLUB MOLDES"],
+      ["TORO CLUB", "BELGRANO (V.M.)"],
+      ["BANDA NORTE", "RENATO CESARINI"],
+      ["ATENEO VECINOS", "ATLETICO SAMPACHO"],
+      ["ACCION JUVENIL", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["LUTGARDIS RIVEROS", "ATENAS"],
+      ["BELGRANO (C.M.)", "LAUTARO RONCEDO"],
+    ]
+  },
+  {
+    nombre: "Décima Quinta Fecha",
+    libre: "LAUTARO RONCEDO",
+    partidos: [
+      ["DEPORTIVO MUNICIPAL (A.M.)", "LUTGARDIS RIVEROS"],
+      ["ATLETICO SAMPACHO", "ACCION JUVENIL"],
+      ["RENATO CESARINI", "ATENEO VECINOS"],
+      ["BELGRANO (V.M.)", "BANDA NORTE"],
+      ["EVERTON CLUB MOLDES", "TORO CLUB"],
+      ["U.N.R.C.", "SAN MARTIN (V.M.)"],
+      ["INDEPENDIENTE DOLORES", "ATLETICO SAN BASILIO"],
+      ["SPORTIVO MUNICIPAL", "ATLETICO ADELIA MARIA"],
+      ["ATENAS", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Décima Sexta Fecha",
+    libre: "BELGRANO (C.M.)",
+    partidos: [
+      ["ATLETICO ADELIA MARIA", "LAUTARO RONCEDO"],
+      ["ATLETICO SAN BASILIO", "SPORTIVO MUNICIPAL"],
+      ["SAN MARTIN (V.M.)", "INDEPENDIENTE DOLORES"],
+      ["TORO CLUB", "U.N.R.C."],
+      ["BANDA NORTE", "EVERTON CLUB MOLDES"],
+      ["ATENEO VECINOS", "BELGRANO (V.M.)"],
+      ["ACCION JUVENIL", "RENATO CESARINI"],
+      ["LUTGARDIS RIVEROS", "ATLETICO SAMPACHO"],
+      ["ATENAS", "DEPORTIVO MUNICIPAL (A.M.)"],
+    ]
+  },
+  {
+    nombre: "Décima Séptima Fecha",
+    libre: "ATLETICO ADELIA MARIA",
+    partidos: [
+      ["ATLETICO SAMPACHO", "ATENAS"],
+      ["RENATO CESARINI", "LUTGARDIS RIVEROS"],
+      ["BELGRANO (V.M.)", "ACCION JUVENIL"],
+      ["EVERTON CLUB MOLDES", "ATENEO VECINOS"],
+      ["U.N.R.C.", "BANDA NORTE"],
+      ["INDEPENDIENTE DOLORES", "TORO CLUB"],
+      ["SPORTIVO MUNICIPAL", "SAN MARTIN (V.M.)"],
+      ["LAUTARO RONCEDO", "ATLETICO SAN BASILIO"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "BELGRANO (C.M.)"],
+    ]
+  },
+  {
+    nombre: "Décima Octava Fecha",
+    libre: "ATLETICO SAN BASILIO",
+    partidos: [
+      ["SAN MARTIN (V.M.)", "LAUTARO RONCEDO"],
+      ["TORO CLUB", "SPORTIVO MUNICIPAL"],
+      ["BANDA NORTE", "INDEPENDIENTE DOLORES"],
+      ["ATENEO VECINOS", "U.N.R.C."],
+      ["ACCION JUVENIL", "EVERTON CLUB MOLDES"],
+      ["LUTGARDIS RIVEROS", "BELGRANO (V.M.)"],
+      ["ATENAS", "RENATO CESARINI"],
+      ["DEPORTIVO MUNICIPAL (A.M.)", "ATLETICO SAMPACHO"],
+      ["BELGRANO (C.M.)", "ATLETICO ADELIA MARIA"],
+    ]
+  },
+  {
+    nombre: "Décima Novena Fecha",
+    libre: "SAN MARTIN (V.M.)",
+    partidos: [
+      ["RENATO CESARINI", "DEPORTIVO MUNICIPAL (A.M.)"],
+      ["BELGRANO (V.M.)", "ATENAS"],
+      ["EVERTON CLUB MOLDES", "LUTGARDIS RIVEROS"],
+      ["U.N.R.C.", "ACCION JUVENIL"],
+      ["INDEPENDIENTE DOLORES", "ATENEO VECINOS"],
+      ["SPORTIVO MUNICIPAL", "BANDA NORTE"],
+      ["LAUTARO RONCEDO", "TORO CLUB"],
+      ["ATLETICO ADELIA MARIA", "ATLETICO SAN BASILIO"],
+      ["ATLETICO SAMPACHO", "BELGRANO (C.M.)"],
+    ]
+  },
+];
+
+// Build tabs
+const nav = document.getElementById('tabNav');
+const content = document.getElementById('tabContent');
+
+fechas.forEach((f, i) => {
+  // Tab button
+  const btn = document.createElement('button');
+  btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+  btn.textContent = `Fecha ${i + 1}`;
+  btn.onclick = () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`pane-${i}`).classList.add('active');
+    btn.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  };
+  nav.appendChild(btn);
+
+  // Pane
+  const pane = document.createElement('div');
+  pane.className = 'pane' + (i === 0 ? ' active' : '');
+  pane.id = `pane-${i}`;
+
+  const numRoman = ['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI','XVII','XVIII','XIX'][i];
+
+  pane.innerHTML = `
+    <div class="fecha-header">
+      <div class="fecha-num">${numRoman}</div>
+      <div class="fecha-info">
+        <h2>${f.nombre}</h2>
+        <div class="libre-badge"><span class="dot"></span>DESCANSA: ${f.libre}</div>
+      </div>
+    </div>
+    <div class="section-divider"><span>Fixture · ${f.partidos.length} encuentros</span></div>
+    <div class="matches-grid">
+      ${f.partidos.map((p, j) => `
+        <div class="match-card">
+          <div class="team-home">${p[0]}</div>
+          <div class="vs-pill">VS</div>
+          <div class="team-away">${p[1]}</div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+  content.appendChild(pane);
+});
+</script>
+</body>
+</html>
